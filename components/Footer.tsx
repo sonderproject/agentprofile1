@@ -9,12 +9,13 @@ export function Footer() {
   ) as [keyof typeof agent.socialLinks, string][];
 
   return (
-    <footer className="border-t border-cream/10 bg-ink text-cream/70">
+    <footer className="overflow-hidden border-t border-cream/10 bg-ink text-cream/70">
       <div className="mx-auto max-w-7xl px-5 pb-28 pt-16 sm:px-8 sm:pb-16">
-        {/* Oversized wordmark */}
+        {/* Oversized decorative wordmark. Clipped so the oversized, non-wrapping
+            text can never push the page wider than the viewport on mobile. */}
         <p
           aria-hidden="true"
-          className="select-none whitespace-nowrap font-display text-[clamp(3rem,11vw,9.5rem)] font-medium leading-none tracking-tight text-cream/[0.13]"
+          className="select-none truncate font-display text-[clamp(2.25rem,11vw,9.5rem)] font-medium leading-none tracking-tight text-cream/[0.13]"
         >
           {agent.agentName}
         </p>

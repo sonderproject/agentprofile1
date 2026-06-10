@@ -16,20 +16,20 @@ const NAV = [
 export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-ink/10 bg-cream/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-5 sm:h-[72px] sm:px-8">
-        <a href="#top" className="min-w-0">
-          <span className="block truncate font-display text-lg font-medium tracking-tight text-ink sm:text-xl">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 sm:h-[72px] sm:gap-3 sm:px-8">
+        <a href="#top" className="min-w-0 shrink">
+          <span className="block truncate font-display text-base font-medium tracking-tight text-ink sm:text-xl">
             {agent.agentName}
           </span>
         </a>
 
-        <nav className="flex items-center gap-6 md:gap-8" aria-label="Sections">
+        <nav className="flex flex-none items-center gap-5 md:gap-8" aria-label="Sections">
           {NAV.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className={`link-underline text-[13px] font-medium uppercase tracking-widest2 text-ink/60 transition-colors hover:text-ink ${
-                item.alwaysVisible ? "" : "hidden md:inline"
+              className={`link-underline inline-flex items-center py-2 text-[13px] font-medium uppercase tracking-widest2 text-ink/60 transition-colors hover:text-ink ${
+                item.alwaysVisible ? "" : "hidden md:inline-flex"
               }`}
             >
               {item.label}
@@ -37,14 +37,14 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex flex-none items-center gap-2 sm:gap-3">
           <a
             href={telHref(agent.phone)}
-            className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/40"
+            className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-3 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/40 sm:px-4"
             aria-label={`Call ${agent.agentName} at ${agent.phone}`}
           >
             <PhoneIcon className="h-4 w-4 flex-none text-[color:var(--brand-color)]" />
-            <span>{agent.phone}</span>
+            <span className="whitespace-nowrap">{agent.phone}</span>
           </a>
 
           <a

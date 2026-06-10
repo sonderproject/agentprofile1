@@ -15,8 +15,8 @@ export function TrustBar() {
     <section className="border-y border-ink/10">
       <div className="mx-auto grid max-w-7xl grid-cols-3 divide-x divide-ink/10 px-5 sm:px-8">
         {stats.map((stat) => (
-          <div key={stat.label} className="reveal px-3 py-8 text-center sm:py-12">
-            <p className="font-display text-4xl font-light tracking-tight text-ink sm:text-6xl">
+          <div key={stat.label} className="reveal min-w-0 px-2 py-8 text-center sm:px-3 sm:py-12">
+            <p className="font-display text-3xl font-light tabular-nums tracking-tight text-ink sm:text-6xl">
               {stat.value}
             </p>
             <p className="mt-2 text-[10px] font-medium uppercase tracking-widest2 text-ink/50 sm:text-[11px]">

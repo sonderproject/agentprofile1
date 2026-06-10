@@ -52,8 +52,8 @@ export function Hero() {
           </p>
 
           {/* Photo + trust stats */}
-          <div className="mt-9 flex items-center gap-6">
-            <div className="w-32 flex-none sm:w-40">
+          <div className="mt-9 flex items-center gap-5 sm:gap-6">
+            <div className="w-28 flex-none sm:w-40">
               <AgentImage
                 src={agent.headshot}
                 alt={`${agent.agentName}, ${agent.title}`}
@@ -67,14 +67,14 @@ export function Hero() {
               />
             </div>
 
-            <dl className="flex flex-1 flex-col gap-4 border-l border-ink/10 pl-6">
+            <dl className="flex min-w-0 flex-1 flex-col gap-4 border-l border-ink/10 pl-5 sm:pl-6">
               {stats.map((stat) => (
-                <div key={stat.label} className="flex items-baseline gap-3">
+                <div key={stat.label} className="flex items-baseline gap-2 sm:gap-3">
                   <dt className="sr-only">{stat.label}</dt>
-                  <dd className="font-display text-3xl font-light leading-none tracking-tight text-ink sm:text-4xl">
+                  <dd className="font-display text-3xl font-light leading-none tracking-tight text-ink tabular-nums sm:text-4xl">
                     {stat.value}
                   </dd>
-                  <span className="text-[11px] font-medium uppercase tracking-widest2 text-ink/50">
+                  <span className="text-[10px] font-medium uppercase tracking-widest2 text-ink/50 sm:text-[11px]">
                     {stat.label}
                   </span>
                 </div>
