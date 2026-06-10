@@ -37,6 +37,7 @@ export async function POST(request: Request) {
     email,
     phone,
     intent: data.intent,
+    property: data.property,
     message: data.message,
     smsConsent: Boolean(data.smsConsent),
     receivedAt: new Date().toISOString(),

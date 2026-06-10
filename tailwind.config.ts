@@ -10,19 +10,16 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-fraunces)", "Georgia", "serif"],
       },
       colors: {
         // Driven at runtime via the CSS variable set from config.brandColor.
         brand: "var(--brand-color)",
+        cream: "#F6F2EA",
+        ink: "#161310",
       },
-      keyframes: {
-        "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-      },
-      animation: {
-        "fade-up": "fade-up 0.6s ease-out both",
+      letterSpacing: {
+        widest2: "0.22em",
       },
     },
   },

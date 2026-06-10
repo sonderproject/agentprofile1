@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --cream: #f6f2ea;
+  --ink: #161310;
+  --hairline: rgba(22, 19, 16, 0.12);
+  --hairline-light: rgba(246, 242, 234, 0.16);
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -13,29 +20,112 @@ html {
 }
 
 body {
-  color: #111827;
-  background: #ffffff;
+  color: var(--ink);
+  background: var(--cream);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* CSS-only scroll reveal. Elements start hidden and animate in when they
-   enter the viewport, with no JavaScript and no layout libraries. */
+::selection {
+  background: var(--brand-color);
+  color: var(--brand-on);
+}
+
+/* ---------------------------------------------------------------------------
+ * Film grain — a fixed, near-invisible noise layer over the whole page.
+ * Pure CSS + inline SVG; no image request, no JS.
+ * ------------------------------------------------------------------------- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------------------
+ * CSS-only scroll reveal. Elements animate in when entering the viewport —
+ * no JavaScript, respects prefers-reduced-motion.
+ * ------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
     animation: reveal-fade-up linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 28%;
+    animation-range: entry 0% cover 26%;
   }
 }
 
 @keyframes reveal-fade-up {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(28px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* ---------------------------------------------------------------------------
+ * Marquee strip — CSS-only infinite scroll. The track holds two identical
+ * copies of the content; translating -50% loops seamlessly.
+ * ------------------------------------------------------------------------- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Animated underline for inline links — grows from left on hover.
+ * ------------------------------------------------------------------------- */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-bottom: 2px;
+}
+
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+/* Arrow nudge on pill buttons. */
+.btn-arrow .arrow {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-arrow:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* Listing card image zoom. */
+.card-zoom {
+  overflow: hidden;
+}
+
+.card-zoom img,
+.card-zoom .zoomable {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-zoom:hover img,
+.card-zoom:hover .zoomable {
+  transform: scale(1.04);
 }

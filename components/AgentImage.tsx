@@ -22,8 +22,8 @@ interface AgentImageProps {
 
 /**
  * Renders an optimized next/image when the client has supplied a real file in
- * /public, otherwise a neutral gray placeholder showing the exact dimensions
- * the client should hand off. Swapping in a real photo requires no code change —
+ * /public, otherwise a neutral placeholder showing the exact dimensions the
+ * client should hand off. Swapping in a real photo requires no code change —
  * just drop the file at the configured path.
  */
 export function AgentImage({
@@ -57,13 +57,15 @@ export function AgentImage({
     <div
       role="img"
       aria-label={`${label} placeholder, ${width} by ${height} pixels`}
-      className={`flex flex-col items-center justify-center gap-3 bg-gray-100 text-gray-400 ring-1 ring-inset ring-gray-200 ${rounded} ${className}`}
+      className={`flex flex-col items-center justify-center gap-3 bg-ink/[0.06] text-ink/40 ring-1 ring-inset ring-ink/10 ${rounded} ${className}`}
       style={{ aspectRatio: `${width} / ${height}` }}
     >
       <HouseIcon className="h-10 w-10" />
       <div className="text-center">
-        <p className="text-sm font-medium text-gray-500">{label}</p>
-        <p className="text-xs tabular-nums text-gray-400">
+        <p className="text-[11px] font-medium uppercase tracking-widest2 text-ink/50">
+          {label}
+        </p>
+        <p className="mt-1 font-display text-sm italic tabular-nums text-ink/40">
           {width} × {height}
         </p>
       </div>

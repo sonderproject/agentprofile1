@@ -12,6 +12,8 @@ const INTENTS: Intent[] = ["Buy", "Sell", "Both", "Just looking"];
 /**
  * The conversion centerpiece. Posts to /api/lead, shows an inline success
  * state, and includes an optional (unchecked, not-required) SMS consent box.
+ * The property field captures the specific listing visitors arrive with
+ * from Zillow / social.
  */
 export function LeadForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -20,6 +22,7 @@ export function LeadForm() {
     email: "",
     phone: "",
     intent: "Buy" as Intent,
+    property: "",
     message: "",
     smsConsent: false,
   });
@@ -45,27 +48,29 @@ export function LeadForm() {
   }
 
   const inputBase =
-    "w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 shadow-sm transition focus:border-[color:var(--brand-color)] focus:outline-none focus:ring-2 focus:ring-[color:var(--brand-color)]/30";
+    "w-full rounded-xl border border-ink/15 bg-white px-4 py-3.5 text-ink placeholder-ink/35 transition focus:border-[color:var(--brand-color)] focus:outline-none focus:ring-2 focus:ring-[color:var(--brand-color)]/25";
 
   if (status === "success") {
     return (
-      <div className="reveal mx-auto max-w-xl rounded-2xl border border-gray-100 bg-white p-10 text-center shadow-sm">
+      <div className="rounded-3xl bg-cream p-10 text-center shadow-2xl">
         <div
           className="mx-auto flex h-16 w-16 items-center justify-center rounded-full"
           style={{ backgroundColor: "var(--brand-color)", color: "var(--brand-on)" }}
         >
           <CheckCircleIcon className="h-9 w-9" />
         </div>
-        <h3 className="mt-6 text-2xl font-bold text-gray-900">Thank you!</h3>
-        <p className="mt-3 text-gray-600">
+        <h3 className="mt-6 font-display text-3xl font-medium text-ink">
+          Consider it <em className="font-light italic">handled.</em>
+        </h3>
+        <p className="mt-4 text-ink/65">
           Your request is on its way to {agent.agentName}. You&apos;ll hear back
-          within one business day — often much sooner.
+          within one business day — usually much sooner.
         </p>
-        <p className="mt-2 text-sm text-gray-500">
+        <p className="mt-2 text-sm text-ink/55">
           Need to talk now? Call{" "}
           <a
             href={`tel:${agent.phone.replace(/[^\d+]/g, "")}`}
-            className="font-semibold"
+            className="link-underline font-medium"
             style={{ color: "var(--brand-color)" }}
           >
             {agent.phone}
@@ -79,12 +84,12 @@ export function LeadForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="reveal mx-auto max-w-xl rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8"
+      className="rounded-3xl bg-cream p-6 shadow-2xl sm:p-9"
       noValidate
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
-          <label htmlFor="lf-name" className="mb-1.5 block text-sm font-medium text-gray-700">
+          <label htmlFor="lf-name" className="mb-1.5 block text-[11px] font-medium uppercase tracking-widest2 text-ink/55">
             Name
           </label>
           <input
@@ -100,7 +105,7 @@ export function LeadForm() {
         </div>
 
         <div>
-          <label htmlFor="lf-email" className="mb-1.5 block text-sm font-medium text-gray-700">
+          <label htmlFor="lf-email" className="mb-1.5 block text-[11px] font-medium uppercase tracking-widest2 text-ink/55">
             Email
           </label>
           <input
@@ -116,7 +121,7 @@ export function LeadForm() {
         </div>
 
         <div>
-          <label htmlFor="lf-phone" className="mb-1.5 block text-sm font-medium text-gray-700">
+          <label htmlFor="lf-phone" className="mb-1.5 block text-[11px] font-medium uppercase tracking-widest2 text-ink/55">
             Phone
           </label>
           <input
@@ -132,7 +137,7 @@ export function LeadForm() {
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="lf-intent" className="mb-1.5 block text-sm font-medium text-gray-700">
+          <label htmlFor="lf-intent" className="mb-1.5 block text-[11px] font-medium uppercase tracking-widest2 text-ink/55">
             I want to
           </label>
           <select
@@ -150,12 +155,30 @@ export function LeadForm() {
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="lf-message" className="mb-1.5 block text-sm font-medium text-gray-700">
-            Message <span className="font-normal text-gray-400">(optional)</span>
+          <label htmlFor="lf-property" className="mb-1.5 block text-[11px] font-medium uppercase tracking-widest2 text-ink/55">
+            Got a home in mind?{" "}
+            <span className="normal-case tracking-normal text-ink/40">
+              (address or Zillow link — optional)
+            </span>
+          </label>
+          <input
+            id="lf-property"
+            type="text"
+            placeholder="Paste the listing link or address here"
+            className={inputBase}
+            value={form.property}
+            onChange={(e) => update("property", e.target.value)}
+          />
+        </div>
+
+        <div className="sm:col-span-2">
+          <label htmlFor="lf-message" className="mb-1.5 block text-[11px] font-medium uppercase tracking-widest2 text-ink/55">
+            Message{" "}
+            <span className="normal-case tracking-normal text-ink/40">(optional)</span>
           </label>
           <textarea
             id="lf-message"
-            rows={4}
+            rows={3}
             placeholder="Tell me a little about what you're looking for…"
             className={inputBase}
             value={form.message}
@@ -167,18 +190,18 @@ export function LeadForm() {
       <label className="mt-5 flex cursor-pointer items-start gap-3">
         <input
           type="checkbox"
-          className="mt-0.5 h-5 w-5 flex-none rounded border-gray-300 text-[color:var(--brand-color)] accent-[color:var(--brand-color)] focus:ring-[color:var(--brand-color)]/30"
+          className="mt-0.5 h-5 w-5 flex-none rounded border-ink/25 accent-[color:var(--brand-color)]"
           checked={form.smsConsent}
           onChange={(e) => update("smsConsent", e.target.checked)}
         />
-        <span className="text-xs leading-relaxed text-gray-500">
+        <span className="text-xs leading-relaxed text-ink/50">
           I agree to receive calls and texts from {agent.agentName} about my
           inquiry. Msg rates may apply. Reply STOP to opt out.
         </span>
       </label>
 
       {status === "error" && (
-        <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+        <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
           Something went wrong sending your request. Please try again or call{" "}
           {agent.phone}.
         </p>
@@ -187,13 +210,13 @@ export function LeadForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-6 inline-flex w-full items-center justify-center rounded-full px-7 py-4 text-base font-semibold shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-6 inline-flex w-full items-center justify-center rounded-full px-7 py-4 text-base font-medium shadow-sm transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         style={{ backgroundColor: "var(--brand-color)", color: "var(--brand-on)" }}
       >
         {status === "submitting" ? "Sending…" : "Get My Free Home Valuation"}
       </button>
 
-      <p className="mt-3 text-center text-xs text-gray-400">
+      <p className="mt-3 text-center text-xs text-ink/40">
         No spam, no obligation. Your information stays private.
       </p>
     </form>
