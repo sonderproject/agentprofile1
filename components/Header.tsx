@@ -3,15 +3,15 @@ import { telHref } from "@/lib/phone";
 import { PhoneIcon } from "./icons";
 
 const NAV = [
-  { href: "#listings", label: "Listings" },
-  { href: "#about", label: "About" },
-  { href: "#testimonials", label: "Reviews" },
+  { href: "#listings", label: "Listings", alwaysVisible: false },
+  { href: "#about", label: "About", alwaysVisible: false },
+  { href: "#testimonials", label: "Reviews", alwaysVisible: false },
+  { href: "#contact", label: "Contact", alwaysVisible: true },
 ];
 
 /**
- * Sticky header. Serif wordmark, anchor nav, and on every screen size a
- * click-to-call control (icon-only on the smallest screens) plus the single
- * primary CTA pointing at the lead form.
+ * Sticky header. Serif wordmark, anchor nav (Contact stays visible on every
+ * screen size), a prominent click-to-call phone link, and the primary CTA.
  */
 export function Header() {
   return (
@@ -23,12 +23,14 @@ export function Header() {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Sections">
+        <nav className="flex items-center gap-6 md:gap-8" aria-label="Sections">
           {NAV.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="link-underline text-[13px] font-medium uppercase tracking-widest2 text-ink/60 transition-colors hover:text-ink"
+              className={`link-underline text-[13px] font-medium uppercase tracking-widest2 text-ink/60 transition-colors hover:text-ink ${
+                item.alwaysVisible ? "" : "hidden md:inline"
+              }`}
             >
               {item.label}
             </a>
@@ -38,11 +40,11 @@ export function Header() {
         <div className="flex items-center gap-2 sm:gap-3">
           <a
             href={telHref(agent.phone)}
-            className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-3 py-2 text-sm font-medium text-ink transition hover:border-ink/40"
+            className="inline-flex items-center gap-2 rounded-full border border-ink/15 px-4 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/40"
             aria-label={`Call ${agent.agentName} at ${agent.phone}`}
           >
-            <PhoneIcon className="h-4 w-4 text-[color:var(--brand-color)]" />
-            <span className="hidden lg:inline">{agent.phone}</span>
+            <PhoneIcon className="h-4 w-4 flex-none text-[color:var(--brand-color)]" />
+            <span>{agent.phone}</span>
           </a>
 
           <a

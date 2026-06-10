@@ -14,6 +14,8 @@ const REASSURANCES = [
 export function LeadSection() {
   return (
     <section id="lead-form" className="scroll-anchor bg-ink text-cream">
+      {/* Secondary anchor target for the header "Contact" nav link. */}
+      <span id="contact" aria-hidden="true" className="scroll-anchor block" />
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         <div className="reveal">
           <SectionLabel index="05" tone="dark">

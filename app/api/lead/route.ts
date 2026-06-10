@@ -24,9 +24,12 @@ export async function POST(request: Request) {
   const email = typeof data.email === "string" ? data.email.trim() : "";
   const phone = typeof data.phone === "string" ? data.phone.trim() : "";
 
-  if (!name || !email || !phone) {
+  // Name and phone are the only universally required fields, so both the
+  // compact hero form (name + phone + intent) and the full bottom form
+  // (which also collects email, property, message, SMS consent) validate.
+  if (!name || !phone) {
     return NextResponse.json(
-      { ok: false, error: "Name, email, and phone are required." },
+      { ok: false, error: "Name and phone are required." },
       { status: 422 },
     );
   }
@@ -40,6 +43,7 @@ export async function POST(request: Request) {
     property: data.property,
     message: data.message,
     smsConsent: Boolean(data.smsConsent),
+    source: typeof data.source === "string" ? data.source : "full-form",
     receivedAt: new Date().toISOString(),
   });
 
