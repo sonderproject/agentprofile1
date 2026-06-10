@@ -1,6 +1,6 @@
 import { agent } from "@/config/agent";
 import { AgentImage } from "./AgentImage";
-import { HeroLeadForm } from "./HeroLeadForm";
+import { AILeadAssistant } from "./AILeadAssistant";
 
 /** Splits the configured headline so the final two words render in italic
  *  serif — an editorial flourish that needs no per-client code changes. */
@@ -90,9 +90,9 @@ export function Hero() {
           </p>
         </div>
 
-        {/* RIGHT: compact lead form */}
+        {/* RIGHT: AI voice assistant (placeholder) */}
         <div className="reveal">
-          <HeroLeadForm />
+          <AILeadAssistant />
         </div>
       </div>
     </section>
