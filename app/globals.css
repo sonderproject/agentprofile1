@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Offset anchor scroll targets so the sticky header doesn't cover them. */
+:target,
+.scroll-anchor {
+  scroll-margin-top: 88px;
+}
+
+body {
+  color: #111827;
+  background: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* CSS-only scroll reveal. Elements start hidden and animate in when they
+   enter the viewport, with no JavaScript and no layout libraries. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: reveal-fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+
+@keyframes reveal-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
