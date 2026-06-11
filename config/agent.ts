@@ -200,7 +200,7 @@ export const agent: AgentConfig = {
 
   socialLinks: {
     facebook: "https://facebook.com/",
-    instagram: "https://instagram.com/",
+    instagram: "https://www.instagram.com/klemonade_619/",
     linkedin: "https://linkedin.com/",
     zillow: "https://zillow.com/",
   },
