@@ -20,7 +20,7 @@ export function MobileCallBar() {
           Call
         </a>
         <a
-          href="#lead-form"
+          href="/#lead-form"
           className="inline-flex flex-[2] items-center justify-center rounded-full px-4 py-3.5 text-sm font-medium shadow-sm"
           style={{ backgroundColor: "var(--brand-color)", color: "var(--brand-on)" }}
         >
